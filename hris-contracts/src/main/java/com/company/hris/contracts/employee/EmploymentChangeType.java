@@ -1,0 +1,5 @@
+package com.company.hris.contracts.employee;
+
+public enum EmploymentChangeType {
+    HIRED, TRANSFER, PROMOTION, REGULARIZATION, EMPLOYMENT_TYPE_CHANGE, SUSPENSION, REINSTATEMENT, SEPARATION, REHIRE, SUPERVISOR_CHANGE
+}

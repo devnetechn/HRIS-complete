@@ -1,0 +1,5 @@
+package com.company.hris.contracts.employee;
+
+public enum DocumentType {
+    CONTRACT, RESUME, NBI_CLEARANCE, BIRTH_CERTIFICATE, MARRIAGE_CERTIFICATE, GOVERNMENT_ID, DIPLOMA, MEDICAL, CLEARANCE, MEMO, OTHER
+}

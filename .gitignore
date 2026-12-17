@@ -1,0 +1,17 @@
+target/
+*.class
+*.log
+logs/
+.env
+*.env.local
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+out/
+*.p12
+*.jks
+*.pfx
+!.mvn/wrapper/maven-wrapper.properties

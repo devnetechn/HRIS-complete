@@ -1,0 +1,34 @@
+<!--
+  WinSW service definition for the HRIS backend. install-server.ps1 fills in the
+  {{...}} values and saves it as C:\HRIS\service\hris-backend.xml, next to hris-backend.exe
+  (a renamed WinSW-x64.exe, version 2.12).
+-->
+<service>
+  <id>hris-backend</id>
+  <name>HRIS Backend</name>
+  <description>HRIS application server (Spring Boot). Settings: {{ConfigFile}}</description>
+
+  <executable>{{JavaExe}}</executable>
+  <arguments>-Xms512m -Xmx{{MaxHeap}} -XX:+ExitOnOutOfMemoryError -Dfile.encoding=UTF-8 -jar "{{AppDir}}\hris-backend.jar" --spring.profiles.active=prod --spring.config.import=file:{{ConfigFileUrl}}</arguments>
+  <workingdirectory>{{AppDir}}</workingdirectory>
+
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  {{DependOnPostgres}}
+
+  <!-- Restart after a crash: 30 seconds, then 2 minutes, then every 5 minutes. -->
+  <onfailure action="restart" delay="30 sec"/>
+  <onfailure action="restart" delay="2 min"/>
+  <onfailure action="restart" delay="5 min"/>
+  <resetfailure>1 hour</resetfailure>
+
+  <!-- Gives running requests and the database pool time to finish on a stop. -->
+  <stoptimeout>60 sec</stoptimeout>
+
+  <!-- Console output of the service. The application log is {{LogDir}}\hris-backend.log. -->
+  <logpath>{{LogDir}}\service</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>8</keepFiles>
+  </log>
+</service>

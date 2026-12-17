@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.company.hris.desktop.controllers.LoginController"
+      styleClass="login-root">
+
+    <VBox styleClass="login-brand-panel" HBox.hgrow="NEVER">
+        <Label fx:id="brandTitle" text="HRIS" styleClass="login-brand-title" wrapText="true"/>
+        <Label text="Human Resource Information System" styleClass="login-brand-subtitle"/>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Label text="Authorized personnel only. All access is recorded." styleClass="login-brand-footnote"
+               wrapText="true"/>
+    </VBox>
+
+    <StackPane HBox.hgrow="ALWAYS" styleClass="login-form-area">
+        <VBox styleClass="login-form" maxWidth="360" maxHeight="-Infinity" spacing="6">
+            <Label text="Sign in" styleClass="login-heading"/>
+            <Label fx:id="serverLabel" styleClass="text-muted" wrapText="true"/>
+
+            <Label text="Username" styleClass="field-label">
+                <VBox.margin><javafx.geometry.Insets top="18"/></VBox.margin>
+            </Label>
+            <TextField fx:id="usernameField" promptText="e.g. jdelacruz" onAction="#handleSignIn"/>
+
+            <Label text="Password" styleClass="field-label">
+                <VBox.margin><javafx.geometry.Insets top="10"/></VBox.margin>
+            </Label>
+            <PasswordField fx:id="passwordField" onAction="#handleSignIn"/>
+
+            <Label fx:id="errorLabel" styleClass="form-error" wrapText="true"/>
+
+            <Button fx:id="signInButton" text="Sign in" defaultButton="true" maxWidth="Infinity"
+                    styleClass="button-primary" onAction="#handleSignIn">
+                <VBox.margin><javafx.geometry.Insets top="16"/></VBox.margin>
+            </Button>
+        </VBox>
+    </StackPane>
+</HBox>

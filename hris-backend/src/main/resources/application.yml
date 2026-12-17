@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: hris-backend
+  profiles:
+    default: dev
+  datasource:
+    url: ${HRIS_DB_URL}
+    username: ${HRIS_DB_USERNAME}
+    password: ${HRIS_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      pool-name: hris-pool
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    clean-disabled: true
+    validate-on-migrate: true
+
+server:
+  port: ${HRIS_SERVER_PORT:8080}
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+hris:
+  timezone: Asia/Manila
+  data-encryption-key: ${HRIS_DATA_ENCRYPTION_KEY:}
+  security:
+    session-idle-timeout: ${HRIS_SESSION_IDLE_TIMEOUT:PT30M}
+    session-absolute-timeout: ${HRIS_SESSION_ABSOLUTE_TIMEOUT:PT12H}
+    lockout-max-attempts: ${HRIS_LOCKOUT_MAX_ATTEMPTS:5}
+    lockout-duration: ${HRIS_LOCKOUT_DURATION:PT15M}
+    bcrypt-strength: 12
+    bootstrap:
+      admin-username: ${HRIS_BOOTSTRAP_ADMIN_USERNAME:}
+      admin-password: ${HRIS_BOOTSTRAP_ADMIN_PASSWORD:}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+server:
+  port: ${HRIS_SERVER_PORT:8443}
+  ssl:
+    enabled: true
+    key-store: ${HRIS_TLS_KEYSTORE_PATH}
+    key-store-password: ${HRIS_TLS_KEYSTORE_PASSWORD}
+    key-store-type: PKCS12
+    enabled-protocols: TLSv1.3,TLSv1.2
+  tomcat:
+    accesslog:
+      enabled: true
+      directory: ${HRIS_LOG_DIR:logs}
+      prefix: access
+      suffix: .log
+      # %U is the path without the query string, so search text (names) is not logged
+      pattern: '%{yyyy-MM-dd''T''HH:mm:ss.SSSXXX}t %a "%m %U %H" %s %b %{ms}Tms'
+      max-days: 90
+      rotate: true
+      buffered: false

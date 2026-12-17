@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Payslip, one employee per report (JasperReports 7 format). Filled by PayslipService: parameters carry the
+     header and totals, the data source one row per line with its section (Earnings or Deductions). -->
+<jasperReport name="payslip" dpi="72" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="24" bottomMargin="24" uuid="2beb3e8c-cf5f-4364-86b6-2cbccdd3fafa">
+	<style name="Base" default="true" forecolor="#1F2937" fontName="DejaVu Sans" fontSize="8.5"/>
+	<parameter name="companyName" class="java.lang.String"/>
+	<parameter name="companyLines" class="java.lang.String"/>
+	<parameter name="statusText" class="java.lang.String"/>
+	<parameter name="periodText" class="java.lang.String"/>
+	<parameter name="payDateText" class="java.lang.String"/>
+	<parameter name="employeeNumber" class="java.lang.String"/>
+	<parameter name="employeeName" class="java.lang.String"/>
+	<parameter name="department" class="java.lang.String"/>
+	<parameter name="position" class="java.lang.String"/>
+	<parameter name="rateText" class="java.lang.String"/>
+	<parameter name="attendanceText" class="java.lang.String"/>
+	<parameter name="generatedText" class="java.lang.String"/>
+	<parameter name="grossPay" class="java.math.BigDecimal"/>
+	<parameter name="totalDeductions" class="java.math.BigDecimal"/>
+	<parameter name="netPay" class="java.math.BigDecimal"/>
+	<parameter name="employerShare" class="java.math.BigDecimal"/>
+	<field name="section" class="java.lang.String"/>
+	<field name="label" class="java.lang.String"/>
+	<field name="quantity" class="java.lang.String"/>
+	<field name="amount" class="java.math.BigDecimal"/>
+	<group name="section">
+		<expression><![CDATA[$F{section}]]></expression>
+		<groupHeader>
+			<band height="18">
+				<element kind="textField" uuid="022310c6-cc15-4ce3-8238-03aa3257b903" x="0" y="4" width="555" height="14" forecolor="#1B2A4A" fontSize="8.5" bold="true" blankWhenNull="true" hTextAlign="Left">
+					<box leftPadding="6"/>
+					<expression><![CDATA[$F{section}]]></expression>
+				</element>
+			</band>
+		</groupHeader>
+	</group>
+	<title height="150">
+		<element kind="textField" uuid="fc9c7d2e-1dca-40e3-9229-a15ab7a78014" x="0" y="0" width="360" height="18" forecolor="#1B2A4A" fontSize="13.0" bold="true" blankWhenNull="true" hTextAlign="Left">
+			<expression><![CDATA[$P{companyName}]]></expression>
+		</element>
+		<element kind="textField" uuid="48a12e0e-6d12-4010-9388-86377616f260" x="0" y="18" width="360" height="34" forecolor="#5B6472" fontSize="8.0" textAdjust="StretchHeight" bold="false" blankWhenNull="true" hTextAlign="Left">
+			<expression><![CDATA[$P{companyLines}]]></expression>
+		</element>
+		<element kind="staticText" uuid="92be7041-410d-4aec-b68d-35722192e808" x="360" y="0" width="195" height="18" forecolor="#1B2A4A" fontSize="13.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[PAYSLIP]]></text>
+		</element>
+		<element kind="textField" uuid="3fd9ec6d-da0d-48e2-8700-aa3d9a6fe23c" x="360" y="18" width="195" height="12" fontSize="8.5" bold="false" blankWhenNull="true" hTextAlign="Right">
+			<expression><![CDATA[$P{periodText}]]></expression>
+		</element>
+		<element kind="textField" uuid="0991be9e-49b2-42e8-8695-bc292509c381" x="360" y="30" width="195" height="12" fontSize="8.5" bold="false" blankWhenNull="true" hTextAlign="Right">
+			<expression><![CDATA[$P{payDateText}]]></expression>
+		</element>
+		<element kind="textField" uuid="22d8c60d-3030-4355-8b08-ec395e447e80" x="360" y="42" width="195" height="12" forecolor="#B42318" fontSize="8.5" bold="true" blankWhenNull="true" hTextAlign="Right">
+			<printWhenExpression><![CDATA[$P{statusText} != null]]></printWhenExpression>
+			<expression><![CDATA[$P{statusText}]]></expression>
+		</element>
+		<element kind="line" uuid="6158cc1f-f0b3-4f9c-ac8b-7b7fc6d215c4" x="0" y="60" width="555" height="1" forecolor="#D5DAE1"/>
+		<element kind="staticText" uuid="7b69834f-b0b3-4a29-8f20-601d91531d15" x="0" y="68" width="90" height="12" forecolor="#5B6472" fontSize="8.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Employee]]></text>
+		</element>
+		<element kind="textField" uuid="a798fce5-03e1-4c43-a3b3-732f820e494b" x="90" y="68" width="260" height="12" fontSize="9.0" bold="true" blankWhenNull="true" hTextAlign="Left">
+			<expression><![CDATA[$P{employeeNumber} + "  " + $P{employeeName}]]></expression>
+		</element>
+		<element kind="staticText" uuid="8253cec0-e6f1-4a7c-8fff-66c448b4d16f" x="0" y="82" width="90" height="12" forecolor="#5B6472" fontSize="8.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Department]]></text>
+		</element>
+		<element kind="textField" uuid="615b1eb2-1df4-4c7b-9cfa-40eb8c56d962" x="90" y="82" width="260" height="12" fontSize="8.5" bold="false" blankWhenNull="true" hTextAlign="Left">
+			<expression><![CDATA[$P{department}]]></expression>
+		</element>
+		<element kind="staticText" uuid="dc8a96c5-735b-4232-8848-1be51852ba7d" x="0" y="96" width="90" height="12" forecolor="#5B6472" fontSize="8.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Position]]></text>
+		</element>
+		<element kind="textField" uuid="b3de7061-d1a8-4e46-82d9-4a885e576c52" x="90" y="96" width="260" height="12" fontSize="8.5" bold="false" blankWhenNull="true" hTextAlign="Left">
+			<expression><![CDATA[$P{position}]]></expression>
+		</element>
+		<element kind="staticText" uuid="cec0d7f2-8e6c-49db-aeb0-5eacb7c8d4f4" x="360" y="68" width="90" height="12" forecolor="#5B6472" fontSize="8.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Rate]]></text>
+		</element>
+		<element kind="textField" uuid="38a1dd4e-5204-43cf-99e2-3650793b1893" x="410" y="68" width="145" height="12" fontSize="8.5" bold="false" blankWhenNull="true" hTextAlign="Right">
+			<expression><![CDATA[$P{rateText}]]></expression>
+		</element>
+		<element kind="staticText" uuid="f136eae5-6b7e-479f-bd32-afb856554a2b" x="360" y="82" width="90" height="12" forecolor="#5B6472" fontSize="8.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Attendance]]></text>
+		</element>
+		<element kind="textField" uuid="b8467e72-87b1-4c5d-b249-3b7130c39f3b" x="410" y="82" width="145" height="26" forecolor="#5B6472" fontSize="8.0" bold="false" blankWhenNull="true" hTextAlign="Right">
+			<expression><![CDATA[$P{attendanceText}]]></expression>
+		</element>
+		<element kind="staticText" uuid="0e8d2a6b-80b1-41b8-8966-26326ca35fd5" x="0" y="128" width="360" height="16" forecolor="#FFFFFF" backcolor="#1B2A4A" mode="Opaque" fontSize="8.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box leftPadding="6" rightPadding="6"/>
+			<text><![CDATA[Description]]></text>
+		</element>
+		<element kind="staticText" uuid="6df9877b-d2c3-4e41-b3e6-d93f96510545" x="360" y="128" width="90" height="16" forecolor="#FFFFFF" backcolor="#1B2A4A" mode="Opaque" fontSize="8.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<box leftPadding="6" rightPadding="6"/>
+			<text><![CDATA[Quantity]]></text>
+		</element>
+		<element kind="staticText" uuid="13117c03-5d7b-46b1-bb0b-4a9e47928b5b" x="450" y="128" width="105" height="16" forecolor="#FFFFFF" backcolor="#1B2A4A" mode="Opaque" fontSize="8.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<box leftPadding="6" rightPadding="6"/>
+			<text><![CDATA[Amount (PHP)]]></text>
+		</element>
+	</title>
+	<detail>
+		<band height="14">
+			<element kind="textField" uuid="9d61cb3e-ffff-46ef-b77a-9dc7f51ea81f" x="0" y="0" width="360" height="14" fontSize="8.5" bold="false" blankWhenNull="true" hTextAlign="Left">
+				<box leftPadding="14"/>
+				<expression><![CDATA[$F{label}]]></expression>
+			</element>
+			<element kind="textField" uuid="ce9c440b-390b-4166-b085-bda00801807f" x="360" y="0" width="90" height="14" forecolor="#5B6472" fontSize="8.5" bold="false" blankWhenNull="true" hTextAlign="Right">
+				<box rightPadding="6"/>
+				<expression><![CDATA[$F{quantity}]]></expression>
+			</element>
+			<element kind="textField" uuid="438fdd08-8ced-43e3-b726-e0b1b2868ac9" x="450" y="0" width="105" height="14" fontSize="8.5" pattern="#,##0.00;(#,##0.00)" bold="false" blankWhenNull="true" hTextAlign="Right">
+				<box rightPadding="6"/>
+				<expression><![CDATA[$F{amount}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<summary height="110">
+		<element kind="line" uuid="8d3726f1-f501-473f-8c89-5a2bad0ad70e" x="0" y="6" width="555" height="1" forecolor="#D5DAE1"/>
+		<element kind="staticText" uuid="93c65e41-b868-4646-8d50-a48fb208003a" x="300" y="12" width="150" height="14" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Gross pay]]></text>
+		</element>
+		<element kind="textField" uuid="e4b4be3c-7662-4b96-9577-0d946e4d10c6" x="450" y="12" width="105" height="14" fontSize="9.0" pattern="#,##0.00;(#,##0.00)" bold="false" blankWhenNull="true" hTextAlign="Right">
+			<box rightPadding="6"/>
+			<expression><![CDATA[$P{grossPay}]]></expression>
+		</element>
+		<element kind="staticText" uuid="54491cd3-fee2-43c1-8ce4-db931584fb3b" x="300" y="26" width="150" height="14" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Total deductions]]></text>
+		</element>
+		<element kind="textField" uuid="cf613963-a1b9-4a09-84db-a07f1180f45f" x="450" y="26" width="105" height="14" fontSize="9.0" pattern="#,##0.00;(#,##0.00)" bold="false" blankWhenNull="true" hTextAlign="Right">
+			<box rightPadding="6"/>
+			<expression><![CDATA[$P{totalDeductions}]]></expression>
+		</element>
+		<element kind="staticText" uuid="9b0c4c3e-a358-48dc-b4fc-a984d1e6ee9f" x="300" y="44" width="150" height="20" forecolor="#FFFFFF" backcolor="#1B2A4A" mode="Opaque" fontSize="11.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box leftPadding="6"/>
+			<text><![CDATA[NET PAY]]></text>
+		</element>
+		<element kind="textField" uuid="a2481f38-99c3-4e76-9b53-1de7f1b7ffd7" x="450" y="44" width="105" height="20" forecolor="#FFFFFF" backcolor="#1B2A4A" mode="Opaque" fontSize="11.0" pattern="#,##0.00;(#,##0.00)" bold="true" blankWhenNull="true" hTextAlign="Right" vTextAlign="Middle">
+			<box rightPadding="6"/>
+			<expression><![CDATA[$P{netPay}]]></expression>
+		</element>
+		<element kind="textField" uuid="5dcab837-6de4-4c55-a8ea-66e1c6985ed4" x="0" y="74" width="555" height="12" forecolor="#5B6472" fontSize="7.5" bold="false" blankWhenNull="true" hTextAlign="Left">
+			<printWhenExpression><![CDATA[$P{employerShare} != null && $P{employerShare}.signum() > 0]]></printWhenExpression>
+			<expression><![CDATA["Employer contributions paid on your behalf (not deducted): " + new java.text.DecimalFormat("#,##0.00").format($P{employerShare})]]></expression>
+		</element>
+		<element kind="textField" uuid="31fb57d7-d952-47d4-9fde-7e2f76b30f40" x="0" y="90" width="555" height="12" forecolor="#5B6472" fontSize="7.0" bold="false" blankWhenNull="true" hTextAlign="Left">
+			<expression><![CDATA[$P{generatedText}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

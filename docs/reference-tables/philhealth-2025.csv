@@ -1,0 +1,4 @@
+# PhilHealth premium 2025 (PhilHealth Circular No. 2020-0005 schedule, 5% from 2024): 5% of monthly basic salary, shared equally; income floor 10,000, ceiling 100,000.
+# REFERENCE ONLY. Verify every value against the current official circular before use.
+lower_bound,upper_bound,employee_fixed,employer_fixed,ec_fixed,employee_rate,employer_rate,base_floor,base_ceiling
+0.00,,0,0,0,0.025,0.025,10000.00,100000.00

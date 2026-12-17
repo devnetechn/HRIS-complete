@@ -1,0 +1,9 @@
+hris:
+  security:
+    bcrypt-strength: 10
+    session-idle-timeout: PT30M
+    session-absolute-timeout: PT12H
+    lockout-max-attempts: 5
+    lockout-duration: PT15M
+  # Test-only key (32 bytes). Never use outside tests.
+  data-encryption-key: dGVzdC1vbmx5LWtleS1ub3QtZm9yLXByb2R1Y3Rpb24=

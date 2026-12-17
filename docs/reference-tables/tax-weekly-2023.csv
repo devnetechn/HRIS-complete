@@ -1,0 +1,9 @@
+# BIR withholding tax table on compensation effective January 1, 2023 (TRAIN law, RR No. 11-2018 Annex E), weekly. Taxable compensation is after the employee's SSS, PhilHealth and Pag-IBIG contributions.
+# REFERENCE ONLY. Verify every value against the current official circular before use.
+lower_bound,upper_bound,base_tax,rate,excess_over
+0.00,4807.99,0.00,0,0.00
+4808.00,7691.99,0.00,0.15,4808.00
+7692.00,15384.99,432.60,0.2,7692.00
+15385.00,38461.99,1971.20,0.25,15385.00
+38462.00,153845.99,7740.45,0.3,38462.00
+153846.00,,42355.65,0.35,153846.00

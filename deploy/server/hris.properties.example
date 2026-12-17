@@ -1,0 +1,42 @@
+# HRIS server settings. install-server.ps1 copies this file to C:\HRIS\config\hris.properties
+# (only if that file does not exist yet) and limits who can read it:
+# Administrators, SYSTEM and the HRIS service account.
+#
+# Fill in every empty value before the first start. Use forward slashes in paths, and do not
+# use the backslash character anywhere in a value (Java reads it as an escape).
+# This file holds secrets: never e-mail it, never put it in Git, never copy it to a workstation.
+# A Windows environment variable with the same name overrides the value here.
+
+# --- Database ---
+HRIS_DB_URL=jdbc:postgresql://localhost:5432/hris
+HRIS_DB_USERNAME=hris_app
+HRIS_DB_PASSWORD=
+
+# --- Encryption of government IDs and employee documents ---
+# 32 random bytes, Base64. Generate ONCE, in PowerShell:
+#   $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
+# Keep a copy OFFLINE (printed in a sealed envelope in the safe, or a USB key), and NOT in the
+# same place as the database backups. Without it, the IDs and documents in the backups are lost.
+# Never change it once there is data.
+HRIS_DATA_ENCRYPTION_KEY=
+
+# --- HTTPS ---
+HRIS_SERVER_PORT=8443
+HRIS_TLS_KEYSTORE_PATH=C:/HRIS/config/hris-server.p12
+HRIS_TLS_KEYSTORE_PASSWORD=
+
+# --- Logs ---
+HRIS_LOG_DIR=C:/HRIS/logs
+
+# --- Sign-in policy ---
+HRIS_SESSION_IDLE_TIMEOUT=PT30M
+HRIS_SESSION_ABSOLUTE_TIMEOUT=PT12H
+HRIS_LOCKOUT_MAX_ATTEMPTS=5
+HRIS_LOCKOUT_DURATION=PT15M
+
+# --- First administrator ---
+# Used only on the first start, when there are no user accounts. The password must have at
+# least 12 characters with a letter and a digit, and must be changed at the first sign-in.
+# Empty both values after the first sign-in.
+HRIS_BOOTSTRAP_ADMIN_USERNAME=
+HRIS_BOOTSTRAP_ADMIN_PASSWORD=

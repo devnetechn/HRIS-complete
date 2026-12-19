@@ -1,7 +1,7 @@
 # Fingerprint Scanner Integration
 
-Status: **not connected.** The scanner's brand and model are not known yet, and no scanner code is
-written until they are. Punches come from file import (Excel or CSV) and manual entry, which are implemented (Phase 3).
+Status: **not connected.** The scanner is a Live10R USB optical fingerprint reader (model given
+2026-12-19). No scanner code is written yet. Punches come from file import (Excel or CSV) and manual entry, which are implemented (Phase 3).
 
 ## Decided design
 
@@ -32,9 +32,11 @@ USB scanner ── vendor SDK ── desktop client (time-clock screen) ── H
 
 ## Information needed
 
-- Scanner brand and model (on the label under the device), e.g. DigitalPersona U.are.U 4500,
-  SecuGen Hamster Pro 20, ZKTeco ZK9500 / SLK20R.
-- Whether the vendor's SDK came with it, or must be downloaded, and its licence terms.
+- Confirmation of the manufacturer from the device label. Sellers list the Live10R as a ZKTeco ZK9500,
+  which ZKTeco's ZKFinger SDK for Windows supports. This is not confirmed for our unit.
+- The SDK files that come with the scanner, or the seller's download link, and the licence terms.
+- Whether the SDK has a Java binding. Seller listings disagree: some mention only C#.
+- The template formats the SDK supports.
 - How many time-clock workstations there will be, and whether they are Windows PCs.
 
 ## Until then

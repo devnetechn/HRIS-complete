@@ -50,7 +50,8 @@ See `docs/payroll-rules.md`. No government table is built in: import the tables 
 circulars. Reference files to check are in `docs/reference-tables/`.
 
 Not built yet:
-- The fingerprint scanner connection. It needs the scanner's brand and model.
+- The fingerprint scanner connection. The scanner is a Live10R; it needs the
+  vendor's SDK and the physical device for testing.
 - Paying the 13th month: the report computes it, and it is paid as a one-time item in a payroll.
 - The year-end tax adjustment (annualization) and BIR forms such as 2316 and 1604-C. These need the
   company's accountant to confirm the method first.
